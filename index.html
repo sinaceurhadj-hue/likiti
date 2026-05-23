@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ليكيتي الأخضر - Green Likiti</title>
+    <title data-i18n="app.title">ليكيتي الأخضر - Green Likiti</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -684,6 +684,18 @@
             font-size: 0.85rem;
         }
 
+        .lang-switcher { display: flex; gap: 0.25rem; }
+        .lang-btn {
+            padding: 0.35rem 0.6rem; border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px; cursor: pointer; font-size: 0.75rem; font-weight: 500;
+            background: transparent; color: white; transition: all 0.3s; font-family: 'Cairo', sans-serif;
+        }
+        .lang-btn:hover { background: rgba(255,255,255,0.2); }
+        .lang-btn.active { background: rgba(255,255,255,0.25); border-color: white; }
+        .lang-switcher-dark .lang-btn { border-color: var(--border); color: var(--text); }
+        .lang-switcher-dark .lang-btn:hover { background: var(--background); }
+        .lang-switcher-dark .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
         @media (max-width: 1024px) {
             .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
             .projects-grid, .campaigns-grid { grid-template-columns: repeat(2, 1fr); }
@@ -704,75 +716,78 @@
     <div id="loginPage" class="login-container">
         <div class="login-box">
             <div class="login-logo">
-                <h1>🌿 ليكيتي الأخضر</h1>
-                <p>Green Likiti - نظام المشاركة المجتمعية</p>
+                <h1 data-i18n="app.title">🌿 ليكيتي الأخضر</h1>
+                <p data-i18n="app.subtitle">Green Likiti - نظام المشاركة المجتمعية</p>
+            </div>
+
+            <div style="display:flex;justify-content:center;margin-bottom:1rem;" class="lang-switcher lang-switcher-dark">
+                <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+                <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">Français</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
             </div>
 
             <div class="login-tabs">
-                <button class="login-tab active" data-form="citizen">مواطن</button>
-                <button class="login-tab" data-form="admin">بلدية</button>
+                <button class="login-tab active" data-form="citizen" data-i18n="login.tab.citizen">مواطن</button>
+                <button class="login-tab" data-form="admin" data-i18n="login.tab.admin">بلدية</button>
             </div>
 
-            <!-- نموذج تسجيل دخول المواطن -->
             <form id="citizenLoginForm" class="login-form active">
                 <div class="form-group">
-                    <label>اسم المستخدم أو البريد الإلكتروني</label>
-                    <input type="text" id="citizenUsername" placeholder="أدخل اسم المستخدم">
+                    <label data-i18n="login.citizen.username">اسم المستخدم أو البريد الإلكتروني</label>
+                    <input type="text" id="citizenUsername" data-i18n="login.citizen.username" data-i18n-attr="placeholder" placeholder="أدخل اسم المستخدم">
                 </div>
                 <div class="form-group">
-                    <label>كلمة المرور</label>
-                    <input type="password" id="citizenPassword" placeholder="أدخل كلمة المرور">
+                    <label data-i18n="login.citizen.password">كلمة المرور</label>
+                    <input type="password" id="citizenPassword" data-i18n="login.citizen.password" data-i18n-attr="placeholder" placeholder="أدخل كلمة المرور">
                 </div>
-                <button type="submit" class="btn-full btn-login">دخول</button>
+                <button type="submit" class="btn-full btn-login" data-i18n="login.citizen.submit">دخول</button>
                 <p style="text-align: center; margin-top: 1rem; color: var(--text-light);">
-                   ليس لديك حساب؟ <a href="#" onclick="showRegister()" style="color: var(--primary);">إنشاء حساب</a>
+                   <span data-i18n="login.citizen.noAccount">ليس لديك حساب؟</span> <a href="#" onclick="showRegister()" style="color: var(--primary);"><span data-i18n="login.citizen.register">إنشاء حساب</span></a>
                 </p>
             </form>
 
-            <!-- نموذج تسجيل المواطن الجديد -->
             <form id="citizenRegisterForm" class="login-form">
                 <div class="form-group">
-                    <label>الاسم الكامل</label>
-                    <input type="text" id="registerName" placeholder="أدخل اسمك الكامل">
+                    <label data-i18n="login.register.name">الاسم الكامل</label>
+                    <input type="text" id="registerName" data-i18n="login.register.name" data-i18n-attr="placeholder" placeholder="أدخل اسمك الكامل">
                 </div>
                 <div class="form-group">
-                    <label>البريد الإلكتروني</label>
-                    <input type="email" id="registerEmail" placeholder="أدخل بريدك الإلكتروني">
+                    <label data-i18n="login.register.email">البريد الإلكتروني</label>
+                    <input type="email" id="registerEmail" data-i18n="login.register.email" data-i18n-attr="placeholder" placeholder="أدخل بريدك الإلكتروني">
                 </div>
                 <div class="form-group">
-                    <label>اسم المستخدم</label>
-                    <input type="text" id="registerUsername" placeholder="أدخل اسم المستخدم">
+                    <label data-i18n="login.register.username">اسم المستخدم</label>
+                    <input type="text" id="registerUsername" data-i18n="login.register.username" data-i18n-attr="placeholder" placeholder="أدخل اسم المستخدم">
                 </div>
                 <div class="form-group">
-                    <label>كلمة المرور</label>
-                    <input type="password" id="registerPassword" placeholder="أدخل كلمة المرور">
+                    <label data-i18n="login.register.password">كلمة المرور</label>
+                    <input type="password" id="registerPassword" data-i18n="login.register.password" data-i18n-attr="placeholder" placeholder="أدخل كلمة المرور">
                 </div>
                 <div class="form-group">
-                    <label>رقم الهاتف</label>
-                    <input type="tel" id="registerPhone" placeholder="أدخل رقم الهاتف">
+                    <label data-i18n="login.register.phone">رقم الهاتف</label>
+                    <input type="tel" id="registerPhone" data-i18n="login.register.phone" data-i18n-attr="placeholder" placeholder="أدخل رقم الهاتف">
                 </div>
-                <button type="submit" class="btn-full btn-register">إنشاء حساب</button>
+                <button type="submit" class="btn-full btn-register" data-i18n="login.register.submit">إنشاء حساب</button>
                 <p style="text-align: center; margin-top: 1rem; color: var(--text-light);">
-                    لديك حساب؟ <a href="#" onclick="showLogin()" style="color: var(--primary);">دخول</a>
+                    <span data-i18n="login.register.haveAccount">لديك حساب؟</span> <a href="#" onclick="showLogin()" style="color: var(--primary);"><span data-i18n="login.register.login">دخول</span></a>
                 </p>
             </form>
 
-            <!-- نموذج دخول البلدية -->
             <form id="adminLoginForm" class="login-form">
                 <div class="admin-info">
-                    <h4>📋 بيانات تسجيل دخول البلدية</h4>
-                    <p>اسم المستخدم: <strong>admin</strong></p>
-                    <p>كلمة المرور: <strong>likiti2026</strong></p>
+                    <h4 data-i18n="login.admin.info.title">📋 بيانات تسجيل دخول البلدية</h4>
+                    <p><span data-i18n="login.admin.info.username">اسم المستخدم</span>: <strong>admin</strong></p>
+                    <p><span data-i18n="login.admin.info.password">كلمة المرور</span>: <strong>likiti2026</strong></p>
                 </div>
                 <div class="form-group">
-                    <label>اسم المستخدم</label>
-                    <input type="text" id="adminUsername" placeholder="أدخل اسم المستخدم">
+                    <label data-i18n="login.admin.info.username">اسم المستخدم</label>
+                    <input type="text" id="adminUsername" data-i18n="login.admin.info.username" data-i18n-attr="placeholder" placeholder="أدخل اسم المستخدم">
                 </div>
                 <div class="form-group">
-                    <label>كلمة المرور</label>
-                    <input type="password" id="adminPassword" placeholder="أدخل كلمة المرور">
+                    <label data-i18n="login.admin.info.password">كلمة المرور</label>
+                    <input type="password" id="adminPassword" data-i18n="login.admin.info.password" data-i18n-attr="placeholder" placeholder="أدخل كلمة المرور">
                 </div>
-                <button type="submit" class="btn-full btn-login">دخول للبلدية</button>
+                <button type="submit" class="btn-full btn-login" data-i18n="login.admin.submit">دخول للبلدية</button>
             </form>
         </div>
     </div>
@@ -783,49 +798,54 @@
             <div class="logo">
                 <div class="logo-icon">🌿</div>
                 <div>
-                    <h1>ليكيتي الأخضر</h1>
-                    <span>منصة المواطن</span>
+                    <h1 data-i18n="header.citizen.title">ليكيتي الأخضر</h1>
+                    <span data-i18n="header.citizen.subtitle">منصة المواطن</span>
                 </div>
             </div>
             <div class="header-actions">
+                <div class="lang-switcher" style="margin-left:0.5rem;">
+                    <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+                    <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
                 <div class="user-info">
                     <div class="user-avatar" id="citizenAvatar">م</div>
                     <span id="citizenName">مواطن</span>
                     <span style="opacity: 0.8;">⭐ <span id="citizenPoints">0</span></span>
                 </div>
-                <button class="btn-logout" onclick="logout()">خروج</button>
+                <button class="btn-logout" onclick="logout()" data-i18n="header.logout">خروج</button>
             </div>
         </header>
 
         <nav class="nav-tabs">
             <button class="nav-tab active" data-section="home">
-                <span>🏠</span> الرئيسية
+                <span>🏠</span> <span data-i18n="nav.home">الرئيسية</span>
             </button>
             <button class="nav-tab" data-section="report">
-                <span>📢</span> الإبلاغ
+                <span>📢</span> <span data-i18n="nav.report">الإبلاغ</span>
             </button>
             <button class="nav-tab" data-section="map">
-                <span>🗺️</span> الخريطة
+                <span>🗺️</span> <span data-i18n="nav.map">الخريطة</span>
             </button>
             <button class="nav-tab" data-section="projects">
-                <span>🏗️</span> المشاريع
+                <span>🏗️</span> <span data-i18n="nav.projects">المشاريع</span>
             </button>
             <button class="nav-tab" data-section="proposals">
-                <span>💡</span> الاقتراحات
+                <span>💡</span> <span data-i18n="nav.proposals">الاقتراحات</span>
             </button>
             <button class="nav-tab" data-section="campaigns">
-                <span>🌱</span> الحملات
+                <span>🌱</span> <span data-i18n="nav.campaigns">الحملات</span>
             </button>
             <button class="nav-tab" data-section="profile">
-                <span>👤</span> ملفي
+                <span>👤</span> <span data-i18n="nav.profile">ملفي</span>
             </button>
         </nav>
 
         <main class="main-content">
             <section class="section active" id="citizen-home">
                 <div style="background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);padding:1.5rem 2rem;border-radius:var(--radius);margin-bottom:1.5rem;color:white;text-align:center;">
-                    <h2 style="font-size:1.5rem;margin-bottom:0.5rem;">🌿 معا لحي أخضر وأكثر استدامة</h2>
-                    <p style="font-size:1rem;opacity:0.9;">شارك في بناء مستقبل أفضل لحي ليكيتي - Green Likiti</p>
+                    <h2 style="font-size:1.5rem;margin-bottom:0.5rem;" data-i18n="home.hero.title">🌿 معا لحي أخضر وأكثر استدامة</h2>
+                    <p style="font-size:1rem;opacity:0.9;" data-i18n="home.hero.desc">شارك في بناء مستقبل أفضل لحي ليكيتي - Green Likiti</p>
                 </div>
 
                 <div class="dashboard-grid">
@@ -833,28 +853,28 @@
                         <div class="stat-icon green">📊</div>
                         <div class="stat-info">
                             <h3 id="citizenTotalReports">0</h3>
-                            <p>بلاغاتي</p>
+                            <p data-i18n="stat.myReports">بلاغاتي</p>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon yellow">⏳</div>
                         <div class="stat-info">
                             <h3 id="citizenPendingReports">0</h3>
-                            <p>قيد المعالجة</p>
+                            <p data-i18n="stat.pending">قيد المعالجة</p>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon blue">✅</div>
                         <div class="stat-info">
                             <h3 id="citizenResolvedReports">0</h3>
-                            <p>تم الحل</p>
+                            <p data-i18n="stat.resolved">تم الحل</p>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon orange">❌</div>
                         <div class="stat-info">
                             <h3 id="citizenRejectedReports">0</h3>
-                            <p>بلاغات مرفوضة</p>
+                            <p data-i18n="stat.rejected">بلاغات مرفوضة</p>
                         </div>
                     </div>
                 </div>
@@ -862,70 +882,81 @@
                 <div class="charts-row">
                     <div class="card" style="flex:1;">
                         <div class="card-header">
-                            <h3 class="card-title">🌱 التوعية البيئية</h3>
+                            <h3 class="card-title" data-i18n="home.environment.title">🌱 التوعية البيئية</h3>
                         </div>
                         <div style="display:grid;gap:1rem;">
                             <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:#E8F5E9;border-radius:8px;">
                                 <span style="font-size:2rem;">🌳</span>
                                 <div>
-                                    <h4 style="color:var(--primary);">زراعة الأشجار</h4>
-                                    <p style="font-size:0.85rem;color:var(--text-light);">كل شجرة تُزرع تحسن جودة الهواء وتقلل من التلوث</p>
+                                    <h4 style="color:var(--primary);" data-i18n="tip.tree">زراعة الأشجار</h4>
+                                    <p style="font-size:0.85rem;color:var(--text-light);" data-i18n="tip.tree.desc">كل شجرة تُزرع تحسن جودة الهواء وتقلل من التلوث</p>
                                 </div>
                             </div>
                             <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:#E3F2FD;border-radius:8px;">
                                 <span style="font-size:2rem;">♻️</span>
                                 <div>
-                                    <h4 style="color:#1976D2;">إعادة التدوير</h4>
-                                    <p style="font-size:0.85rem;color:var(--text-light);">فصل النفايات يحمي البيئة ويقلل التلوث</p>
+                                    <h4 style="color:#1976D2;" data-i18n="tip.recycle">إعادة التدوير</h4>
+                                    <p style="font-size:0.85rem;color:var(--text-light);" data-i18n="tip.recycle.desc">فصل النفايات يحمي البيئة ويقلل التلوث</p>
                                 </div>
                             </div>
                             <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:#FFF8E1;border-radius:8px;">
                                 <span style="font-size:2rem;">💧</span>
                                 <div>
-                                    <h4 style="color:#F57C00;">ترشيد المياه</h4>
-                                    <p style="font-size:0.85rem;color:var(--text-light);">الماء حياتنا - وفّره لكل الأجيال</p>
+                                    <h4 style="color:#F57C00;" data-i18n="tip.water">ترشيد المياه</h4>
+                                    <p style="font-size:0.85rem;color:var(--text-light);" data-i18n="tip.water.desc">الماء حياتنا - وفّره لكل الأجيال</p>
                                 </div>
                             </div>
                             <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:#FCE4EC;border-radius:8px;">
                                 <span style="font-size:2rem;">🗑️</span>
                                 <div>
-                                    <h4 style="color:#C2185B;">النظافة</h4>
-                                    <p style="font-size:0.85rem;color:var(--text-light);">حي نظيف = صحة أفضل لجميع السكان</p>
+                                    <h4 style="color:#C2185B;" data-i18n="tip.clean">النظافة</h4>
+                                    <p style="font-size:0.85rem;color:var(--text-light);" data-i18n="tip.clean.desc">حي نظيف = صحة أفضل لجميع السكان</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="card" style="flex:1;">
                         <div class="card-header">
-                            <h3 class="card-title">🏆 نصائح البيئية</h3>
+                            <h3 class="card-title" data-i18n="home.tip.title">🏆 نصائح بيئية</h3>
                         </div>
                         <ul style="list-style:none;display:grid;gap:0.75rem;">
                             <li style="padding:0.75rem;background:var(--background);border-radius:6px;border-right:3px solid var(--primary);">
-                                <strong>🌿</strong> قلل من استخدام البلاستيك
+                                <strong>🌿</strong> <span data-i18n="tip.reduce.plastic">قلل من استخدام البلاستيك</span>
                             </li>
                             <li style="padding:0.75rem;background:var(--background);border-radius:6px;border-right:3px solid var(--primary);">
-                                <strong>🚶</strong> المشي بدلاً من السيارة لل短 المسافات
+                                <strong>🚶</strong> <span data-i18n="tip.walk">المشي بدلاً من السيارة للمسافات القصيرة</span>
                             </li>
                             <li style="padding:0.75rem;background:var(--background);border-radius:6px;border-right:3px solid var(--primary);">
-                                <strong>💡</strong> أطفئ الأنوار عند عدم الحاجة
+                                <strong>💡</strong> <span data-i18n="tip.lights">أطفئ الأنوار عند عدم الحاجة</span>
                             </li>
                             <li style="padding:0.75rem;background:var(--background);border-radius:6px;border-right:3px solid var(--primary);">
-                                <strong>🌱</strong> شارك في حملات التشجير
+                                <strong>🌱</strong> <span data-i18n="tip.plant">شارك في حملات التشجير</span>
                             </li>
                             <li style="padding:0.75rem;background:var(--background);border-radius:6px;border-right:3px solid var(--primary);">
-                                <strong>🚿</strong> لا تسرّب المياه عند الاستحمام
+                                <strong>🚿</strong> <span data-i18n="tip.save.water">لا تسرف المياه عند الاستحمام</span>
                             </li>
                             <li style="padding:0.75rem;background:var(--background);border-radius:6px;border-right:3px solid var(--primary);">
-                                <strong>🗑️</strong> لا تلقِ النفايات في الطبيعة
+                                <strong>🗑️</strong> <span data-i18n="tip.no.litter">لا تلقِ النفايات في الطبيعة</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3 class="chart-title" data-i18n="stat.myReports">إحصائيات البلاغات</h3>
+                        <canvas id="citizenProblemsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3 class="chart-title" data-i18n="projects.complete">نسبة الإنجاز</h3>
+                        <canvas id="citizenProgressChart"></canvas>
+                    </div>
+                </div>
+
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">أحدث البلاغات</h3>
-                        <button class="btn btn-secondary" onclick="showCitizenSection('report')">إبلاغ جديد</button>
+                        <h3 class="card-title" data-i18n="home.latestReports">أحدث البلاغات</h3>
+                        <button class="btn btn-secondary" onclick="showCitizenSection('report')" data-i18n="home.newReport">إبلاغ جديد</button>
                     </div>
                     <div class="reports-list" id="citizenReportsList"></div>
                 </div>
@@ -934,41 +965,41 @@
             <section class="section" id="citizen-report">
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">إبلاغ عن مشكلة</h3>
+                        <h3 class="card-title" data-i18n="report.title">إبلاغ عن مشكلة</h3>
                     </div>
                     <form class="report-form" id="citizenReportForm">
                         <div class="form-group-full">
-                            <label>نوع المشكلة</label>
+                            <label data-i18n="report.type">نوع المشكلة</label>
                             <select id="reportType" required>
-                                <option value="">اختر نوع المشكلة</option>
-                                <option value="waste">النفايات</option>
-                                <option value="lighting">الإنارة</option>
-                                <option value="roads">الطرقات</option>
-                                <option value="water">تسرب المياه</option>
-                                <option value="green">نقص التشجير</option>
-                                <option value="pollution">التلوث</option>
-                                <option value="sidewalk">تخريب الأرصفة</option>
+                                <option value="" data-i18n="report.type.placeholder">اختر نوع المشكلة</option>
+                                <option value="waste" data-i18n="report.type.waste">النفايات</option>
+                                <option value="lighting" data-i18n="report.type.lighting">الإنارة</option>
+                                <option value="roads" data-i18n="report.type.roads">الطرقات</option>
+                                <option value="water" data-i18n="report.type.water">تسرب المياه</option>
+                                <option value="green" data-i18n="report.type.green">نقص التشجير</option>
+                                <option value="pollution" data-i18n="report.type.pollution">التلوث</option>
+                                <option value="sidewalk" data-i18n="report.type.sidewalk">تخريب الأرصفة</option>
                             </select>
                         </div>
                         <div class="form-group-full">
-                            <label>الوصف</label>
-                            <textarea id="reportDesc" rows="4" placeholder="أصف المشكلة بالتفصيل..."></textarea>
+                            <label data-i18n="report.desc">الوصف</label>
+                            <textarea id="reportDesc" rows="4" data-i18n="report.desc.placeholder" data-i18n-attr="placeholder" placeholder="أصف المشكلة بالتفصيل..."></textarea>
                         </div>
                         <div class="form-row">
                             <div class="form-group-full">
-                                <label>الموقع</label>
-                                <input type="text" id="reportLocation" placeholder="أدخل الموقع">
+                                <label data-i18n="report.location">الموقع</label>
+                                <input type="text" id="reportLocation" data-i18n="report.location.placeholder" data-i18n-attr="placeholder" placeholder="أدخل الموقع">
                             </div>
                             <div class="form-group-full">
-                                <label>درجة الأولوية</label>
+                                <label data-i18n="report.urgency">درجة الأولوية</label>
                                 <select id="reportUrgency">
-                                    <option value="normal">عادية</option>
-                                    <option value="high">مهمة</option>
-                                    <option value="urgent">عاجلة</option>
+                                    <option value="normal" data-i18n="report.urgency.normal">عادية</option>
+                                    <option value="high" data-i18n="report.urgency.high">مهمة</option>
+                                    <option value="urgent" data-i18n="report.urgency.urgent">عاجلة</option>
                                 </select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">إرسال البلاغ</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="report.submit">إرسال البلاغ</button>
                     </form>
                 </div>
             </section>
@@ -976,11 +1007,11 @@
             <section class="section" id="citizen-map">
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">خريطة الحي التفاعلية</h3>
+                        <h3 class="card-title" data-i18n="map.title">خريطة الحي التفاعلية</h3>
                         <div>
-                            <button class="btn btn-secondary" onclick="showCitizenMarkers('problems')">المشاكل</button>
-                            <button class="btn btn-secondary" onclick="showCitizenMarkers('projects')">المشاريع</button>
-                            <button class="btn btn-secondary" onclick="showCitizenMarkers('green')">مساحات خضراء</button>
+                            <button class="btn btn-secondary" onclick="showCitizenMarkers('problems')" data-i18n="map.problems">المشاكل</button>
+                            <button class="btn btn-secondary" onclick="showCitizenMarkers('projects')" data-i18n="map.projects">المشاريع</button>
+                            <button class="btn btn-secondary" onclick="showCitizenMarkers('green')" data-i18n="map.green">مساحات خضراء</button>
                         </div>
                     </div>
                     <div class="map-container">
@@ -990,50 +1021,50 @@
             </section>
 
             <section class="section" id="citizen-projects">
-                <h3 class="section-title" style="margin-bottom: 1rem;">المشاريع الجارية</h3>
+                <h3 class="section-title" style="margin-bottom: 1rem;" data-i18n="projects.title">المشاريع الجارية</h3>
                 <div class="projects-grid" id="citizenProjectsGrid"></div>
             </section>
 
             <section class="section" id="citizen-proposals">
                 <div class="card-header">
-                    <h3 class="card-title">اقتراحات السكان</h3>
-                    <button class="btn btn-primary" onclick="openCitizenProposalModal()">إضافة اقتراح</button>
+                    <h3 class="card-title" data-i18n="proposals.title">اقتراحات السكان</h3>
+                    <button class="btn btn-primary" onclick="openCitizenProposalModal()" data-i18n="proposals.add">إضافة اقتراح</button>
                 </div>
                 <div class="proposals-list" id="citizenProposalsList"></div>
             </section>
 
             <section class="section" id="citizen-campaigns">
-                <h3 class="section-title" style="margin-bottom: 1rem;">الحملات البيئية</h3>
+                <h3 class="section-title" style="margin-bottom: 1rem;" data-i18n="campaigns.title">الحملات البيئية</h3>
                 <div class="campaigns-grid" id="citizenCampaignsGrid"></div>
             </section>
 
             <section class="section" id="citizen-profile">
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">ملفي الشخصي</h3>
+                        <h3 class="card-title" data-i18n="profile.title">ملفي الشخصي</h3>
                     </div>
                     <div class="profile-section">
                         <div class="profile-avatar">
                             <div class="profile-avatar-img" id="profileAvatar">م</div>
                             <h3 id="profileName">مواطن</h3>
-                            <p style="color: var(--text-light);" id="profileDate">عضو منذ:</p>
+                            <p style="color: var(--text-light);" id="profileDate"><span data-i18n="profile.memberSince">عضو منذ</span>:</p>
                         </div>
                         <div>
                             <div class="profile-stats">
                                 <div class="profile-stat">
                                     <h4 id="profileReports">0</h4>
-                                    <p>بلاغات</p>
+                                    <p data-i18n="profile.reports">بلاغات</p>
                                 </div>
                                 <div class="profile-stat">
                                     <h4 id="profileProposals">0</h4>
-                                    <p>اقتراحات</p>
+                                    <p data-i18n="profile.proposals">اقتراحات</p>
                                 </div>
                                 <div class="profile-stat">
                                     <h4 id="profilePoints">0</h4>
-                                    <p>نقاط</p>
+                                    <p data-i18n="profile.points">نقاط</p>
                                 </div>
                             </div>
-                            <h4 style="margin-bottom: 1rem;">الأوسمة</h4>
+                            <h4 style="margin-bottom: 1rem;" data-i18n="profile.badges">الأوسمة</h4>
                             <div class="badges" id="profileBadges"></div>
                         </div>
                     </div>
@@ -1043,7 +1074,7 @@
 
         <div class="notifications-panel" id="citizenNotifications">
             <div class="notifications-header">
-                <h3>الإشعارات</h3>
+                <h3 data-i18n="notifications.title">الإشعارات</h3>
             </div>
             <div class="notifications-list" id="citizenNotificationsList"></div>
         </div>
@@ -1055,37 +1086,42 @@
             <div class="logo">
                 <div class="logo-icon">🏛️</div>
                 <div>
-                    <h1>لوحة تحكم البلدية</h1>
-                    <span>إدارة حي ليكيتي - جيجل</span>
+                    <h1 data-i18n="header.admin.title">لوحة تحكم البلدية</h1>
+                    <span data-i18n="header.admin.subtitle">إدارة حي ليكيتي - جيجل</span>
                 </div>
             </div>
             <div class="header-actions">
+                <div class="lang-switcher" style="margin-left:0.5rem;">
+                    <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+                    <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
                 <div class="user-info" style="background: rgba(255,255,255,0.15);">
                     <span>👨‍💼</span>
-                    <span>مدير النظام</span>
+                    <span data-i18n="admin.systemManager">مدير النظام</span>
                 </div>
-                <button class="btn-logout" onclick="logout()">خروج</button>
+                <button class="btn-logout" onclick="logout()" data-i18n="header.logout">خروج</button>
             </div>
         </header>
 
         <nav class="nav-tabs" style="background: #E3F2FD;">
             <button class="nav-tab active" data-admin-section="dashboard">
-                <span>📊</span> لوحة القيادة
+                <span>📊</span> <span data-i18n="admin.nav.dashboard">لوحة القيادة</span>
             </button>
             <button class="nav-tab" data-admin-section="reports">
-                <span>📋</span> البلاغات
+                <span>📋</span> <span data-i18n="admin.nav.reports">البلاغات</span>
             </button>
             <button class="nav-tab" data-admin-section="projects">
-                <span>🏗️</span> المشاريع
+                <span>🏗️</span> <span data-i18n="admin.nav.projects">المشاريع</span>
             </button>
             <button class="nav-tab" data-admin-section="proposals">
-                <span>💡</span> الاقتراحات
+                <span>💡</span> <span data-i18n="admin.nav.proposals">الاقتراحات</span>
             </button>
             <button class="nav-tab" data-admin-section="users">
-                <span>👥</span> المستخدمون
+                <span>👥</span> <span data-i18n="admin.nav.users">المستخدمون</span>
             </button>
             <button class="nav-tab" data-admin-section="campaigns">
-                <span>🌱</span> الحملات
+                <span>🌱</span> <span data-i18n="admin.nav.campaigns">الحملات</span>
             </button>
         </nav>
 
@@ -1094,36 +1130,45 @@
                 <div class="admin-stats">
                     <div class="admin-stat">
                         <div class="admin-stat-value" id="adminTotalReports">0</div>
-                        <div class="admin-stat-label">إجمالي البلاغات</div>
+                        <div class="admin-stat-label" data-i18n="admin.totalReports">إجمالي البلاغات</div>
                     </div>
                     <div class="admin-stat">
                         <div class="admin-stat-value" id="adminPendingReports">0</div>
-                        <div class="admin-stat-label">قيد المعالجة</div>
+                        <div class="admin-stat-label" data-i18n="admin.pendingReports">قيد المعالجة</div>
                     </div>
                     <div class="admin-stat">
                         <div class="admin-stat-value" id="adminResolvedPercent">0%</div>
-                        <div class="admin-stat-label">نسبة المعالجة</div>
+                        <div class="admin-stat-label" data-i18n="admin.resolvedPercent">نسبة المعالجة</div>
                     </div>
                     <div class="admin-stat">
                         <div class="admin-stat-value" id="adminTotalUsers">0</div>
-                        <div class="admin-stat-label">المواطنون</div>
+                        <div class="admin-stat-label" data-i18n="admin.totalUsers">المواطنون</div>
                     </div>
                 </div>
 
                 <div class="charts-row">
                     <div class="chart-container">
-                        <h3 class="chart-title">إحصائيات البلاغات الشهرية</h3>
+                        <h3 class="chart-title" data-i18n="admin.chart.reports">إحصائيات البلاغات الشهرية</h3>
                         <canvas id="adminProblemsChart"></canvas>
                     </div>
                     <div class="chart-container">
-                        <h3 class="chart-title">نسبة رضا السكان</h3>
+                        <h3 class="chart-title" data-i18n="admin.chart.satisfaction">نسبة رضا السكان</h3>
                         <canvas id="adminSatisfactionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container" style="margin-bottom:1.5rem;">
+                    <div class="card-header">
+                        <h3 class="card-title">📍 <span data-i18n="map.title">خريطة الحي</span></h3>
+                    </div>
+                    <div class="map-container" style="height:300px;">
+                        <div id="adminMap" style="height:100%;width:100%;"></div>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">آخر البلاغات الواردة</h3>
+                        <h3 class="card-title" data-i18n="admin.latestReports">آخر البلاغات الواردة</h3>
                     </div>
                     <div class="reports-list" id="adminLatestReports"></div>
                 </div>
@@ -1132,24 +1177,24 @@
             <section class="section" id="admin-reports">
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">إدارة البلاغات</h3>
+                        <h3 class="card-title" data-i18n="admin.reports.title">إدارة البلاغات</h3>
                         <select id="adminFilterStatus" style="padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
-                            <option value="all">الكل</option>
-                            <option value="new">جديد</option>
-                            <option value="processing">قيد المعالجة</option>
-                            <option value="resolved">تم الحل</option>
+                            <option value="all" data-i18n="admin.reports.filter.all">الكل</option>
+                            <option value="new" data-i18n="admin.reports.filter.new">جديد</option>
+                            <option value="processing" data-i18n="admin.reports.filter.processing">قيد المعالجة</option>
+                            <option value="resolved" data-i18n="admin.reports.filter.resolved">تم الحل</option>
                         </select>
                     </div>
                     <table class="users-table">
                         <thead>
                             <tr>
-                                <th>#</th>
-                                <th>النوع</th>
-                                <th>الوصف</th>
-                                <th>الموقع</th>
-                                <th>المُبلّغ</th>
-                                <th>الحالة</th>
-                                <th>الإجراءات</th>
+                                <th data-i18n="admin.table.id">#</th>
+                                <th data-i18n="admin.table.type">النوع</th>
+                                <th data-i18n="admin.table.desc">الوصف</th>
+                                <th data-i18n="admin.table.location">الموقع</th>
+                                <th data-i18n="admin.table.reporter">المُبلّغ</th>
+                                <th data-i18n="admin.table.status">الحالة</th>
+                                <th data-i18n="admin.table.actions">الإجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="adminAllReportsTable"></tbody>
@@ -1159,8 +1204,8 @@
 
             <section class="section" id="admin-projects">
                 <div class="card-header">
-                    <h3 class="card-title">إدارة المشاريع</h3>
-                    <button class="btn btn-primary" onclick="openAdminProjectModal()">مشروع جديد</button>
+                    <h3 class="card-title" data-i18n="projects.title">إدارة المشاريع</h3>
+                    <button class="btn btn-primary" onclick="openAdminProjectModal()" data-i18n="projects.new">مشروع جديد</button>
                 </div>
                 <div class="projects-grid" id="adminProjectsGrid"></div>
             </section>
@@ -1168,20 +1213,20 @@
             <section class="section" id="admin-proposals">
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">اقتراحات السكان</h3>
-                        <button class="btn btn-primary" onclick="openAdminProposalModal()">إضافة اقتراح من البلدية</button>
+                        <h3 class="card-title" data-i18n="proposals.title">اقتراحات السكان</h3>
+                        <button class="btn btn-primary" onclick="openAdminProposalModal()" data-i18n="proposals.add">إضافة اقتراح من البلدية</button>
                     </div>
                     <table class="users-table">
                         <thead>
                             <tr>
-                                <th>العنوان</th>
-                                <th>الوصف</th>
-                                <th>الفئة</th>
-                                <th>عدد الأصوات</th>
-                                <th>نسبة التأييد</th>
-                                <th>مقدم الاقتراح</th>
-                                <th>الحالة</th>
-                                <th>الإجراءات</th>
+                                <th data-i18n="admin.table.title">العنوان</th>
+                                <th data-i18n="admin.table.desc">الوصف</th>
+                                <th data-i18n="admin.table.category">الفئة</th>
+                                <th data-i18n="admin.table.votes">عدد الأصوات</th>
+                                <th data-i18n="admin.table.support">نسبة التأييد</th>
+                                <th data-i18n="admin.table.submitter">مقدم الاقتراح</th>
+                                <th data-i18n="admin.table.status">الحالة</th>
+                                <th data-i18n="admin.table.actions">الإجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="adminProposalsTable"></tbody>
@@ -1192,17 +1237,17 @@
             <section class="section" id="admin-users">
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">إدارة المستخدمين</h3>
+                        <h3 class="card-title" data-i18n="profile.title">إدارة المستخدمين</h3>
                     </div>
                     <table class="users-table">
                         <thead>
                             <tr>
-                                <th>الاسم</th>
-                                <th>البريد</th>
-                                <th>النقاط</th>
-                                <th>البلاغات</th>
-                                <th>تاريخ التسجيل</th>
-                                <th>الحالة</th>
+                                <th data-i18n="admin.table.name">الاسم</th>
+                                <th data-i18n="admin.table.email">البريد</th>
+                                <th data-i18n="admin.table.points">النقاط</th>
+                                <th data-i18n="admin.table.reports">البلاغات</th>
+                                <th data-i18n="admin.table.joinDate">تاريخ التسجيل</th>
+                                <th data-i18n="admin.table.status">الحالة</th>
                             </tr>
                         </thead>
                         <tbody id="adminUsersTable"></tbody>
@@ -1212,8 +1257,8 @@
 
             <section class="section" id="admin-campaigns">
                 <div class="card-header">
-                    <h3 class="card-title">إدارة الحملات البيئية</h3>
-                    <button class="btn btn-primary" onclick="openCampaignModal()">حملة جديدة</button>
+                    <h3 class="card-title" data-i18n="campaigns.title">إدارة الحملات البيئية</h3>
+                    <button class="btn btn-primary" onclick="openCampaignModal()" data-i18n="campaigns.new">حملة جديدة</button>
                 </div>
                 <div class="campaigns-grid" id="adminCampaignsGrid"></div>
             </section>
@@ -1224,27 +1269,27 @@
     <div class="modal" id="proposalModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title">إضافة اقتراح</h3>
+                <h3 class="modal-title" data-i18n="modal.addProposal">إضافة اقتراح</h3>
                 <button class="modal-close" onclick="closeModal('proposalModal')">&times;</button>
             </div>
             <form id="citizenProposalForm">
                 <div class="form-group">
-                    <label>عنوان الاقتراح</label>
+                    <label data-i18n="modal.proposalTitle">عنوان الاقتراح</label>
                     <input type="text" id="proposalTitle" required>
                 </div>
                 <div class="form-group">
-                    <label>الوصف</label>
+                    <label data-i18n="modal.proposalDesc">الوصف</label>
                     <textarea id="proposalDesc" rows="4" required></textarea>
                 </div>
                 <div class="form-group">
-                    <label>الفئة</label>
+                    <label data-i18n="modal.proposalCategory">الفئة</label>
                     <select id="proposalCategory">
-                        <option value="environment">بيئي</option>
-                        <option value="infrastructure">بنية تحتية</option>
-                        <option value="services">خدمات</option>
+                        <option value="environment" data-i18n="category.environment">بيئي</option>
+                        <option value="infrastructure" data-i18n="category.infrastructure">بنية تحتية</option>
+                        <option value="services" data-i18n="category.services">خدمات</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="modal.proposalSubmit">إرسال</button>
             </form>
         </div>
     </div>
@@ -1252,27 +1297,27 @@
     <div class="modal" id="projectModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title">مشروع جديد</h3>
+                <h3 class="modal-title" data-i18n="modal.newProject">مشروع جديد</h3>
                 <button class="modal-close" onclick="closeModal('projectModal')">&times;</button>
             </div>
             <form id="adminProjectForm">
                 <div class="form-group">
-                    <label>عنوان المشروع</label>
+                    <label data-i18n="modal.projectTitle">عنوان المشروع</label>
                     <input type="text" id="projectTitle" required>
                 </div>
                 <div class="form-group">
-                    <label>الفئة</label>
+                    <label data-i18n="modal.projectCategory">الفئة</label>
                     <select id="projectCategory">
-                        <option value="بيئي">بيئي</option>
-                        <option value="بنية تحتية">بنية تحتية</option>
-                        <option value="خدمات">خدمات</option>
+                        <option value="بيئي" data-i18n="category.environment">بيئي</option>
+                        <option value="بنية تحتية" data-i18n="category.infrastructure">بنية تحتية</option>
+                        <option value="خدمات" data-i18n="category.services">خدمات</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>الميزانية (DA)</label>
+                    <label data-i18n="modal.projectBudget">الميزانية (DA)</label>
                     <input type="number" id="projectBudget" required>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; background: #1565C0;">إنشاء مشروع</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; background: #1565C0;" data-i18n="modal.projectSubmit">إنشاء مشروع</button>
             </form>
         </div>
     </div>
@@ -1280,19 +1325,19 @@
     <div class="modal" id="campaignModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title">حملة بيئية جديدة</h3>
+                <h3 class="modal-title" data-i18n="modal.newCampaign">حملة بيئية جديدة</h3>
                 <button class="modal-close" onclick="closeModal('campaignModal')">&times;</button>
             </div>
             <form id="adminCampaignForm">
                 <div class="form-group">
-                    <label>عنوان الحملة</label>
+                    <label data-i18n="modal.campaignTitle">عنوان الحملة</label>
                     <input type="text" id="campaignTitle" required>
                 </div>
                 <div class="form-group">
-                    <label>التاريخ</label>
+                    <label data-i18n="modal.campaignDate">التاريخ</label>
                     <input type="date" id="campaignDate" required>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; background: #1565C0;">إنشاء حملة</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; background: #1565C0;" data-i18n="modal.campaignSubmit">إنشاء حملة</button>
             </form>
         </div>
     </div>
@@ -1300,28 +1345,28 @@
     <div class="modal" id="adminProposalModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title">اقتراح مشروع من البلدية</h3>
+                <h3 class="modal-title" data-i18n="modal.adminProposalTitle">اقتراح مشروع من البلدية</h3>
                 <button class="modal-close" onclick="closeModal('adminProposalModal')">&times;</button>
             </div>
             <form id="adminProposalForm">
                 <div class="form-group">
-                    <label>عنوان المشروع</label>
-                    <input type="text" id="adminProposalTitle" required placeholder="أدخل عنوان المشروع">
+                    <label data-i18n="modal.proposalTitle">عنوان المشروع</label>
+                    <input type="text" id="adminProposalTitle" required data-i18n="modal.adminProposalTitlePlaceholder" data-i18n-attr="placeholder" placeholder="أدخل عنوان المشروع">
                 </div>
                 <div class="form-group">
-                    <label>الوصف</label>
-                    <textarea id="adminProposalDesc" rows="3" required placeholder="وصف المشروع"></textarea>
+                    <label data-i18n="modal.adminProposalDesc">الوصف</label>
+                    <textarea id="adminProposalDesc" rows="3" required data-i18n="modal.adminProposalDescPlaceholder" data-i18n-attr="placeholder" placeholder="وصف المشروع"></textarea>
                 </div>
                 <div class="form-group">
-                    <label>الفئة</label>
+                    <label data-i18n="modal.proposalCategory">الفئة</label>
                     <select id="adminProposalCategory">
-                        <option value="environment">بيئي</option>
-                        <option value="infrastructure">بنية تحتية</option>
-                        <option value="services">خدمات</option>
-                        <option value="other">أخرى</option>
+                        <option value="environment" data-i18n="category.environment">بيئي</option>
+                        <option value="infrastructure" data-i18n="category.infrastructure">بنية تحتية</option>
+                        <option value="services" data-i18n="category.services">خدمات</option>
+                        <option value="other" data-i18n="category.other">أخرى</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; background: #1565C0;">إضافة الاقتراح</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; background: #1565C0;" data-i18n="modal.adminProposalSubmit">إضافة الاقتراح</button>
             </form>
         </div>
     </div>
@@ -1331,6 +1376,684 @@
     <script>
         // قاعدة البيانات المشتركة (LocalStorage)
         const DB_KEY = 'likiti_db';
+        const LANG_KEY = 'likiti_lang';
+        let currentLang = localStorage.getItem(LANG_KEY) || 'ar';
+
+        const translations = {
+            ar: {
+                'app.title': 'ليكيتي الأخضر',
+                'app.subtitle': 'Green Likiti - نظام المشاركة المجتمعية',
+                'login.tab.citizen': 'مواطن',
+                'login.tab.admin': 'بلدية',
+                'login.citizen.username': 'اسم المستخدم أو البريد الإلكتروني',
+                'login.citizen.password': 'كلمة المرور',
+                'login.citizen.submit': 'دخول',
+                'login.citizen.noAccount': 'ليس لديك حساب؟',
+                'login.citizen.register': 'إنشاء حساب',
+                'login.register.title': 'إنشاء حساب جديد',
+                'login.register.name': 'الاسم الكامل',
+                'login.register.email': 'البريد الإلكتروني',
+                'login.register.username': 'اسم المستخدم',
+                'login.register.password': 'كلمة المرور',
+                'login.register.phone': 'رقم الهاتف',
+                'login.register.submit': 'إنشاء حساب',
+                'login.register.haveAccount': 'لديك حساب؟',
+                'login.register.login': 'دخول',
+                'login.admin.info.title': '📋 بيانات تسجيل دخول البلدية',
+                'login.admin.info.username': 'اسم المستخدم',
+                'login.admin.info.password': 'كلمة المرور',
+                'login.admin.submit': 'دخول للبلدية',
+                'header.citizen.title': 'ليكيتي الأخضر',
+                'header.citizen.subtitle': 'منصة المواطن',
+                'header.admin.title': 'لوحة تحكم البلدية',
+                'header.admin.subtitle': 'إدارة حي ليكيتي - جيجل',
+                'header.logout': 'خروج',
+                'nav.home': 'الرئيسية',
+                'nav.report': 'الإبلاغ',
+                'nav.map': 'الخريطة',
+                'nav.projects': 'المشاريع',
+                'nav.proposals': 'الاقتراحات',
+                'nav.campaigns': 'الحملات',
+                'nav.profile': 'ملفي',
+                'home.hero.title': '🌿 معا لحي أخضر وأكثر استدامة',
+                'home.hero.desc': 'شارك في بناء مستقبل أفضل لحي ليكيتي - Green Likiti',
+                'stat.myReports': 'بلاغاتي',
+                'stat.pending': 'قيد المعالجة',
+                'stat.resolved': 'تم الحل',
+                'stat.rejected': 'بلاغات مرفوضة',
+                'home.environment.title': '🌱 التوعية البيئية',
+                'home.tip.title': '🏆 نصائح بيئية',
+                'home.latestReports': 'أحدث البلاغات',
+                'home.newReport': 'إبلاغ جديد',
+                'tip.tree': 'زراعة الأشجار',
+                'tip.tree.desc': 'كل شجرة تُزرع تحسن جودة الهواء وتقلل من التلوث',
+                'tip.recycle': 'إعادة التدوير',
+                'tip.recycle.desc': 'فصل النفايات يحمي البيئة ويقلل التلوث',
+                'tip.water': 'ترشيد المياه',
+                'tip.water.desc': 'الماء حياتنا - وفّره لكل الأجيال',
+                'tip.clean': 'النظافة',
+                'tip.clean.desc': 'حي نظيف = صحة أفضل لجميع السكان',
+                'tip.reduce.plastic': 'قلل من استخدام البلاستيك',
+                'tip.walk': 'المشي بدلاً من السيارة للمسافات القصيرة',
+                'tip.lights': 'أطفئ الأنوار عند عدم الحاجة',
+                'tip.plant': 'شارك في حملات التشجير',
+                'tip.save.water': 'لا تسرف المياه عند الاستحمام',
+                'tip.no.litter': 'لا تلقِ النفايات في الطبيعة',
+                'report.title': 'إبلاغ عن مشكلة',
+                'report.type': 'نوع المشكلة',
+                'report.type.placeholder': 'اختر نوع المشكلة',
+                'report.type.waste': 'النفايات',
+                'report.type.lighting': 'الإنارة',
+                'report.type.roads': 'الطرقات',
+                'report.type.water': 'تسرب المياه',
+                'report.type.green': 'نقص التشجير',
+                'report.type.pollution': 'التلوث',
+                'report.type.sidewalk': 'تخريب الأرصفة',
+                'report.desc': 'الوصف',
+                'report.desc.placeholder': 'أصف المشكلة بالتفصيل...',
+                'report.location': 'الموقع',
+                'report.location.placeholder': 'أدخل الموقع',
+                'report.urgency': 'درجة الأولوية',
+                'report.urgency.normal': 'عادية',
+                'report.urgency.high': 'مهمة',
+                'report.urgency.urgent': 'عاجلة',
+                'report.submit': 'إرسال البلاغ',
+                'map.title': 'خريطة الحي التفاعلية',
+                'map.problems': 'المشاكل',
+                'map.projects': 'المشاريع',
+                'map.green': 'مساحات خضراء',
+                'projects.title': 'المشاريع الجارية',
+                'projects.new': 'مشروع جديد',
+                'projects.budget': 'الميزانية',
+                'projects.complete': 'مكتمل',
+                'proposals.title': 'اقتراحات السكان',
+                'proposals.add': 'إضافة اقتراح',
+                'proposals.vote': 'تصويت',
+                'proposals.voted': '✓ مصوت',
+                'proposals.voteCount': 'صوت',
+                'campaigns.title': 'الحملات البيئية',
+                'campaigns.new': 'حملة جديدة',
+                'campaigns.participate': 'المشاركة',
+                'campaigns.participants': 'مشارك',
+                'profile.title': 'ملفي الشخصي',
+                'profile.memberSince': 'عضو منذ',
+                'profile.reports': 'بلاغات',
+                'profile.proposals': 'اقتراحات',
+                'profile.points': 'نقاط',
+                'profile.badges': 'الأوسمة',
+                'profile.noBadges': 'لا توجد أوسمة بعد',
+                'admin.title': 'لوحة القيادة',
+                'admin.totalReports': 'إجمالي البلاغات',
+                'admin.pendingReports': 'قيد المعالجة',
+                'admin.resolvedPercent': 'نسبة المعالجة',
+                'admin.totalUsers': 'المواطنون',
+                'admin.chart.reports': 'إحصائيات البلاغات الشهرية',
+                'admin.chart.satisfaction': 'نسبة رضا السكان',
+                'admin.latestReports': 'آخر البلاغات الواردة',
+                'admin.systemManager': 'مدير النظام',
+                'admin.nav.dashboard': 'لوحة القيادة',
+                'admin.nav.reports': 'البلاغات',
+                'admin.nav.projects': 'المشاريع',
+                'admin.nav.proposals': 'الاقتراحات',
+                'admin.nav.users': 'المستخدمون',
+                'admin.nav.campaigns': 'الحملات',
+                'admin.reports.title': 'إدارة البلاغات',
+                'admin.reports.filter.all': 'الكل',
+                'admin.reports.filter.new': 'جديد',
+                'admin.reports.filter.processing': 'قيد المعالجة',
+                'admin.reports.filter.resolved': 'تم الحل',
+                'admin.table.id': '#',
+                'admin.table.type': 'النوع',
+                'admin.table.desc': 'الوصف',
+                'admin.table.location': 'الموقع',
+                'admin.table.reporter': 'المُبلّغ',
+                'admin.table.status': 'الحالة',
+                'admin.table.actions': 'الإجراءات',
+                'admin.table.title': 'العنوان',
+                'admin.table.category': 'الفئة',
+                'admin.table.votes': 'عدد الأصوات',
+                'admin.table.support': 'نسبة التأييد',
+                'admin.table.submitter': 'مقدم الاقتراح',
+                'admin.table.name': 'الاسم',
+                'admin.table.email': 'البريد',
+                'admin.table.points': 'النقاط',
+                'admin.table.reports': 'البلاغات',
+                'admin.table.joinDate': 'تاريخ التسجيل',
+                'proposal.approved': 'معتمد',
+                'proposal.pending': 'معلق',
+                'proposal.approve': '✅ اعتماد',
+                'proposal.delete': '🗑️',
+                'status.new': 'جديد',
+                'status.processing': 'قيد المعالجة',
+                'status.resolved': 'تم الحل',
+                'status.rejected': 'مرفوض',
+                'modal.addProposal': 'إضافة اقتراح',
+                'modal.proposalTitle': 'عنوان الاقتراح',
+                'modal.proposalDesc': 'الوصف',
+                'modal.proposalCategory': 'الفئة',
+                'modal.proposalSubmit': 'إرسال',
+                'modal.newProject': 'مشروع جديد',
+                'modal.projectTitle': 'عنوان المشروع',
+                'modal.projectCategory': 'الفئة',
+                'modal.projectBudget': 'الميزانية (DA)',
+                'modal.projectSubmit': 'إنشاء مشروع',
+                'modal.newCampaign': 'حملة بيئية جديدة',
+                'modal.campaignTitle': 'عنوان الحملة',
+                'modal.campaignDate': 'التاريخ',
+                'modal.campaignSubmit': 'إنشاء حملة',
+                'modal.adminProposalTitle': 'اقتراح مشروع من البلدية',
+                'modal.adminProposalTitlePlaceholder': 'أدخل عنوان المشروع',
+                'modal.adminProposalDesc': 'وصف المشروع',
+                'modal.adminProposalDescPlaceholder': 'وصف المشروع',
+                'modal.adminProposalSubmit': 'إضافة الاقتراح',
+                'category.environment': 'بيئي',
+                'category.infrastructure': 'بنية تحتية',
+                'category.services': 'خدمات',
+                'category.other': 'أخرى',
+                'toast.welcome': 'مرحباً',
+                'toast.loginError': 'اسم المستخدم أو كلمة المرور غير صحيحة',
+                'toast.registerSuccess': 'تم إنشاء حسابك بنجاح!',
+                'toast.registerError': 'اسم المستخدم أو البريد مستخدم من قبل',
+                'toast.adminSuccess': 'تم تسجيل دخول البلدية بنجاح',
+                'toast.adminError': 'بيانات تسجيل دخول غير صحيحة',
+                'toast.reportSuccess': 'تم إرسال البلاغ بنجاح! +10 نقاط',
+                'toast.voteSuccess': 'تم تسجيل تصويتك! +5 نقاط',
+                'toast.voteError': 'لقد صوتت لهذا الاقتراح من قبل',
+                'toast.acceptSuccess': 'تم قبول البلاغ وجاري معالجته',
+                'toast.rejectSuccess': 'تم رفض البلاغ',
+                'toast.resolveSuccess': 'تم إتمام معالجة البلاغ',
+                'toast.statusUpdate': 'تم تحديث حالة البلاغ',
+                'toast.proposalSuccess': 'تم إرسال الاقتراح! +15 نقاط',
+                'toast.projectSuccess': 'تم إنشاء المشروع بنجاح',
+                'toast.campaignSuccess': 'تم إنشاء الحملة بنجاح',
+                'toast.deleteConfirm': 'هل أنت متأكد من حذف هذا الاقتراح؟',
+                'toast.deleteSuccess': 'تم حذف الاقتراح',
+                'badge.active': 'نشط',
+                'badge.inactive': 'غير نشط',
+                'nodata.reports': 'لا توجد بلاغات',
+                'lang.ar': 'العربية',
+                'lang.fr': 'Français',
+                'lang.en': 'English',
+                'chart.satisfied': 'راض',
+                'chart.neutral': 'محايد',
+                'chart.unsatisfied': 'غير راض',
+                'notifications.title': 'الإشعارات',
+                'toast.points.report': '+10 نقاط',
+                'toast.points.vote': '+5 نقاط',
+                'toast.points.proposal': '+15 نقاط',
+                'map.popup.likiti': 'حي ليكيتي<br>Likiti, Djidja',
+                'map.popup.tree': '🌳 تشجير',
+                'map.popup.roads': '🛣️ طرقات',
+                'map.popup.lighting': '💡 إنارة',
+                'month.jan': 'يناير', 'month.feb': 'فبراير', 'month.mar': 'مارس',
+                'month.apr': 'أبريل', 'month.may': 'مايو', 'month.jun': 'يونيو',
+                'month.jul': 'يوليو', 'month.aug': 'أغسطس', 'month.sep': 'سبتمبر',
+                'month.oct': 'أكتوبر', 'month.nov': 'نوفمبر', 'month.dec': 'ديسمبر',
+            },
+            fr: {
+                'app.title': 'Likiti Vert',
+                'app.subtitle': 'Green Likiti - Système de participation citoyenne',
+                'login.tab.citizen': 'Citoyen',
+                'login.tab.admin': 'Municipalité',
+                'login.citizen.username': "Nom d'utilisateur ou email",
+                'login.citizen.password': 'Mot de passe',
+                'login.citizen.submit': 'Connexion',
+                'login.citizen.noAccount': "Vous n'avez pas de compte ?",
+                'login.citizen.register': 'Créer un compte',
+                'login.register.title': 'Créer un nouveau compte',
+                'login.register.name': 'Nom complet',
+                'login.register.email': 'Email',
+                'login.register.username': "Nom d'utilisateur",
+                'login.register.password': 'Mot de passe',
+                'login.register.phone': 'Numéro de téléphone',
+                'login.register.submit': 'Créer un compte',
+                'login.register.haveAccount': 'Vous avez un compte ?',
+                'login.register.login': 'Connexion',
+                'login.admin.info.title': '📋 Identifiants de la municipalité',
+                'login.admin.info.username': "Nom d'utilisateur",
+                'login.admin.info.password': 'Mot de passe',
+                'login.admin.submit': 'Connexion municipalité',
+                'header.citizen.title': 'Likiti Vert',
+                'header.citizen.subtitle': 'Plateforme citoyenne',
+                'header.admin.title': 'Tableau de bord municipal',
+                'header.admin.subtitle': 'Gestion du quartier Likiti - Jijel',
+                'header.logout': 'Déconnexion',
+                'nav.home': 'Accueil',
+                'nav.report': 'Signaler',
+                'nav.map': 'Carte',
+                'nav.projects': 'Projets',
+                'nav.proposals': 'Propositions',
+                'nav.campaigns': 'Campagnes',
+                'nav.profile': 'Profil',
+                'home.hero.title': '🌿 Ensemble pour un quartier vert et durable',
+                'home.hero.desc': "Participez à la construction d'un avenir meilleur pour Likiti - Green Likiti",
+                'stat.myReports': 'Mes signalements',
+                'stat.pending': 'En cours',
+                'stat.resolved': 'Résolus',
+                'stat.rejected': 'Rejetés',
+                'home.environment.title': '🌱 Sensibilisation environnementale',
+                'home.tip.title': '🏆 Conseils écologiques',
+                'home.latestReports': 'Derniers signalements',
+                'home.newReport': 'Nouveau signalement',
+                'tip.tree': "Plantation d'arbres",
+                'tip.tree.desc': "Chaque arbre planté améliore la qualité de l'air et réduit la pollution",
+                'tip.recycle': 'Recyclage',
+                'tip.recycle.desc': 'Le tri des déchets protège l\'environnement et réduit la pollution',
+                'tip.water': "Économie d'eau",
+                'tip.water.desc': "L'eau c'est la vie - économisez-la pour les générations futures",
+                'tip.clean': 'Propreté',
+                'tip.clean.desc': 'Quartier propre = meilleure santé pour tous',
+                'tip.reduce.plastic': "Réduisez l'utilisation du plastique",
+                'tip.walk': 'Marchez au lieu de prendre la voiture',
+                'tip.lights': 'Éteignez les lumières inutiles',
+                'tip.plant': 'Participez aux campagnes de plantation',
+                'tip.save.water': "Ne gaspillez pas l'eau",
+                'tip.no.litter': 'Ne jetez pas de déchets dans la nature',
+                'report.title': 'Signaler un problème',
+                'report.type': 'Type de problème',
+                'report.type.placeholder': 'Choisissez le type de problème',
+                'report.type.waste': 'Déchets',
+                'report.type.lighting': 'Éclairage',
+                'report.type.roads': 'Routes',
+                'report.type.water': "Fuite d'eau",
+                'report.type.green': "Manque d'arbres",
+                'report.type.pollution': 'Pollution',
+                'report.type.sidewalk': 'Trottoirs endommagés',
+                'report.desc': 'Description',
+                'report.desc.placeholder': 'Décrivez le problème en détail...',
+                'report.location': 'Emplacement',
+                'report.location.placeholder': "Entrez l'emplacement",
+                'report.urgency': 'Priorité',
+                'report.urgency.normal': 'Normale',
+                'report.urgency.high': 'Importante',
+                'report.urgency.urgent': 'Urgente',
+                'report.submit': 'Envoyer le signalement',
+                'map.title': 'Carte interactive du quartier',
+                'map.problems': 'Problèmes',
+                'map.projects': 'Projets',
+                'map.green': 'Espaces verts',
+                'projects.title': 'Projets en cours',
+                'projects.new': 'Nouveau projet',
+                'projects.budget': 'Budget',
+                'projects.complete': 'Complété à',
+                'proposals.title': 'Propositions des citoyens',
+                'proposals.add': 'Ajouter une proposition',
+                'proposals.vote': 'Voter',
+                'proposals.voted': '✓ Voté',
+                'proposals.voteCount': 'voix',
+                'campaigns.title': 'Campagnes écologiques',
+                'campaigns.new': 'Nouvelle campagne',
+                'campaigns.participate': 'Participer',
+                'campaigns.participants': 'participants',
+                'profile.title': 'Mon profil',
+                'profile.memberSince': 'Membre depuis',
+                'profile.reports': 'Signalements',
+                'profile.proposals': 'Propositions',
+                'profile.points': 'Points',
+                'profile.badges': 'Badges',
+                'profile.noBadges': 'Aucun badge pour le moment',
+                'admin.title': 'Tableau de bord',
+                'admin.totalReports': 'Total signalements',
+                'admin.pendingReports': 'En cours',
+                'admin.resolvedPercent': 'Taux de résolution',
+                'admin.totalUsers': 'Citoyens',
+                'admin.chart.reports': 'Statistiques mensuelles des signalements',
+                'admin.chart.satisfaction': 'Satisfaction des citoyens',
+                'admin.latestReports': 'Derniers signalements reçus',
+                'admin.systemManager': 'Gestionnaire du système',
+                'admin.nav.dashboard': 'Tableau de bord',
+                'admin.nav.reports': 'Signalements',
+                'admin.nav.projects': 'Projets',
+                'admin.nav.proposals': 'Propositions',
+                'admin.nav.users': 'Utilisateurs',
+                'admin.nav.campaigns': 'Campagnes',
+                'admin.reports.title': 'Gestion des signalements',
+                'admin.reports.filter.all': 'Tous',
+                'admin.reports.filter.new': 'Nouveau',
+                'admin.reports.filter.processing': 'En cours',
+                'admin.reports.filter.resolved': 'Résolu',
+                'admin.table.id': '#',
+                'admin.table.type': 'Type',
+                'admin.table.desc': 'Description',
+                'admin.table.location': 'Emplacement',
+                'admin.table.reporter': 'Signaleur',
+                'admin.table.status': 'Statut',
+                'admin.table.actions': 'Actions',
+                'admin.table.title': 'Titre',
+                'admin.table.category': 'Catégorie',
+                'admin.table.votes': 'Votes',
+                'admin.table.support': 'Soutien',
+                'admin.table.submitter': 'Soumis par',
+                'admin.table.name': 'Nom',
+                'admin.table.email': 'Email',
+                'admin.table.points': 'Points',
+                'admin.table.reports': 'Signalements',
+                'admin.table.joinDate': "Date d'inscription",
+                'proposal.approved': 'Approuvé',
+                'proposal.pending': 'En attente',
+                'proposal.approve': '✅ Approuver',
+                'proposal.delete': '🗑️',
+                'status.new': 'Nouveau',
+                'status.processing': 'En cours',
+                'status.resolved': 'Résolu',
+                'status.rejected': 'Rejeté',
+                'modal.addProposal': 'Ajouter une proposition',
+                'modal.proposalTitle': 'Titre de la proposition',
+                'modal.proposalDesc': 'Description',
+                'modal.proposalCategory': 'Catégorie',
+                'modal.proposalSubmit': 'Envoyer',
+                'modal.newProject': 'Nouveau projet',
+                'modal.projectTitle': 'Titre du projet',
+                'modal.projectCategory': 'Catégorie',
+                'modal.projectBudget': 'Budget (DA)',
+                'modal.projectSubmit': 'Créer le projet',
+                'modal.newCampaign': 'Nouvelle campagne écologique',
+                'modal.campaignTitle': 'Titre de la campagne',
+                'modal.campaignDate': 'Date',
+                'modal.campaignSubmit': 'Créer la campagne',
+                'modal.adminProposalTitle': 'Proposition de projet de la municipalité',
+                'modal.adminProposalTitlePlaceholder': 'Entrez le titre du projet',
+                'modal.adminProposalDesc': 'Description du projet',
+                'modal.adminProposalDescPlaceholder': 'Description du projet',
+                'notifications.title': 'Notifications',
+                'modal.adminProposalSubmit': "Ajouter la proposition",
+                'category.environment': 'Environnement',
+                'category.infrastructure': 'Infrastructure',
+                'category.services': 'Services',
+                'category.other': 'Autre',
+                'toast.welcome': 'Bienvenue',
+                'toast.loginError': "Nom d'utilisateur ou mot de passe incorrect",
+                'toast.registerSuccess': 'Compte créé avec succès !',
+                'toast.registerError': "Nom d'utilisateur ou email déjà utilisé",
+                'toast.adminSuccess': 'Connexion municipalité réussie',
+                'toast.adminError': 'Identifiants incorrects',
+                'toast.reportSuccess': 'Signalement envoyé ! +10 points',
+                'toast.voteSuccess': 'Vote enregistré ! +5 points',
+                'toast.voteError': 'Vous avez déjà voté pour cette proposition',
+                'toast.acceptSuccess': 'Signalement accepté, en cours de traitement',
+                'toast.rejectSuccess': 'Signalement rejeté',
+                'toast.resolveSuccess': 'Signalement résolu',
+                'toast.statusUpdate': 'Statut mis à jour',
+                'toast.proposalSuccess': 'Proposition envoyée ! +15 points',
+                'toast.projectSuccess': 'Projet créé avec succès',
+                'toast.campaignSuccess': 'Campagne créée avec succès',
+                'toast.deleteConfirm': 'Êtes-vous sûr de vouloir supprimer cette proposition ?',
+                'toast.deleteSuccess': 'Proposition supprimée',
+                'badge.active': 'Actif',
+                'badge.inactive': 'Inactif',
+                'nodata.reports': 'Aucun signalement',
+                'lang.ar': 'العربية',
+                'lang.fr': 'Français',
+                'lang.en': 'English',
+                'chart.satisfied': 'Satisfait',
+                'chart.neutral': 'Neutre',
+                'chart.unsatisfied': 'Insatisfait',
+                'toast.points.report': '+10 points',
+                'toast.points.vote': '+5 points',
+                'toast.points.proposal': '+15 points',
+                'map.popup.likiti': 'Quartier Likiti<br>Likiti, Djidja',
+                'map.popup.tree': '🌳 Plantation',
+                'map.popup.roads': '🛣️ Routes',
+                'map.popup.lighting': '💡 Éclairage',
+                'month.jan': 'Janvier', 'month.feb': 'Février', 'month.mar': 'Mars',
+                'month.apr': 'Avril', 'month.may': 'Mai', 'month.jun': 'Juin',
+                'month.jul': 'Juillet', 'month.aug': 'Août', 'month.sep': 'Septembre',
+                'month.oct': 'Octobre', 'month.nov': 'Novembre', 'month.dec': 'Décembre',
+            },
+            en: {
+                'app.title': 'Green Likiti',
+                'app.subtitle': 'Green Likiti - Community Participation System',
+                'login.tab.citizen': 'Citizen',
+                'login.tab.admin': 'Municipality',
+                'login.citizen.username': 'Username or Email',
+                'login.citizen.password': 'Password',
+                'login.citizen.submit': 'Login',
+                'login.citizen.noAccount': "Don't have an account?",
+                'login.citizen.register': 'Create Account',
+                'login.register.title': 'Create New Account',
+                'login.register.name': 'Full Name',
+                'login.register.email': 'Email',
+                'login.register.username': 'Username',
+                'login.register.password': 'Password',
+                'login.register.phone': 'Phone Number',
+                'login.register.submit': 'Create Account',
+                'login.register.haveAccount': 'Have an account?',
+                'login.register.login': 'Login',
+                'login.admin.info.title': '📋 Municipality Login Credentials',
+                'login.admin.info.username': 'Username',
+                'login.admin.info.password': 'Password',
+                'login.admin.submit': 'Municipality Login',
+                'header.citizen.title': 'Green Likiti',
+                'header.citizen.subtitle': 'Citizen Platform',
+                'header.admin.title': 'Municipality Dashboard',
+                'header.admin.subtitle': 'Likiti District Management - Jijel',
+                'header.logout': 'Logout',
+                'nav.home': 'Home',
+                'nav.report': 'Report',
+                'nav.map': 'Map',
+                'nav.projects': 'Projects',
+                'nav.proposals': 'Proposals',
+                'nav.campaigns': 'Campaigns',
+                'nav.profile': 'Profile',
+                'home.hero.title': '🌿 Together for a Green and Sustainable Neighborhood',
+                'home.hero.desc': 'Help build a better future for Likiti - Green Likiti',
+                'stat.myReports': 'My Reports',
+                'stat.pending': 'Pending',
+                'stat.resolved': 'Resolved',
+                'stat.rejected': 'Rejected',
+                'home.environment.title': '🌱 Environmental Awareness',
+                'home.tip.title': '🏆 Eco Tips',
+                'home.latestReports': 'Latest Reports',
+                'home.newReport': 'New Report',
+                'tip.tree': 'Tree Planting',
+                'tip.tree.desc': 'Every tree planted improves air quality and reduces pollution',
+                'tip.recycle': 'Recycling',
+                'tip.recycle.desc': 'Waste separation protects the environment and reduces pollution',
+                'tip.water': 'Water Conservation',
+                'tip.water.desc': 'Water is life - save it for future generations',
+                'tip.clean': 'Cleanliness',
+                'tip.clean.desc': 'Clean neighborhood = better health for everyone',
+                'tip.reduce.plastic': 'Reduce plastic usage',
+                'tip.walk': 'Walk instead of driving for short distances',
+                'tip.lights': 'Turn off lights when not needed',
+                'tip.plant': 'Join tree planting campaigns',
+                'tip.save.water': "Don't waste water while showering",
+                'tip.no.litter': "Don't litter in nature",
+                'report.title': 'Report a Problem',
+                'report.type': 'Problem Type',
+                'report.type.placeholder': 'Choose problem type',
+                'report.type.waste': 'Waste',
+                'report.type.lighting': 'Lighting',
+                'report.type.roads': 'Roads',
+                'report.type.water': 'Water Leak',
+                'report.type.green': 'Lack of Greenery',
+                'report.type.pollution': 'Pollution',
+                'report.type.sidewalk': 'Damaged Sidewalks',
+                'report.desc': 'Description',
+                'report.desc.placeholder': 'Describe the problem in detail...',
+                'report.location': 'Location',
+                'report.location.placeholder': 'Enter location',
+                'report.urgency': 'Priority',
+                'report.urgency.normal': 'Normal',
+                'report.urgency.high': 'High',
+                'report.urgency.urgent': 'Urgent',
+                'report.submit': 'Submit Report',
+                'map.title': 'Interactive Neighborhood Map',
+                'map.problems': 'Problems',
+                'map.projects': 'Projects',
+                'map.green': 'Green Spaces',
+                'projects.title': 'Ongoing Projects',
+                'projects.new': 'New Project',
+                'projects.budget': 'Budget',
+                'projects.complete': 'Complete',
+                'proposals.title': 'Citizen Proposals',
+                'proposals.add': 'Add Proposal',
+                'proposals.vote': 'Vote',
+                'proposals.voted': '✓ Voted',
+                'proposals.voteCount': 'votes',
+                'campaigns.title': 'Environmental Campaigns',
+                'campaigns.new': 'New Campaign',
+                'campaigns.participate': 'Participate',
+                'campaigns.participants': 'participants',
+                'profile.title': 'My Profile',
+                'profile.memberSince': 'Member since',
+                'profile.reports': 'Reports',
+                'profile.proposals': 'Proposals',
+                'profile.points': 'Points',
+                'profile.badges': 'Badges',
+                'profile.noBadges': 'No badges yet',
+                'admin.title': 'Dashboard',
+                'admin.totalReports': 'Total Reports',
+                'admin.pendingReports': 'Pending',
+                'admin.resolvedPercent': 'Resolution Rate',
+                'admin.totalUsers': 'Citizens',
+                'admin.chart.reports': 'Monthly Reports Statistics',
+                'admin.chart.satisfaction': 'Citizen Satisfaction',
+                'admin.latestReports': 'Latest Reports',
+                'admin.systemManager': 'System Manager',
+                'admin.nav.dashboard': 'Dashboard',
+                'admin.nav.reports': 'Reports',
+                'admin.nav.projects': 'Projects',
+                'admin.nav.proposals': 'Proposals',
+                'admin.nav.users': 'Users',
+                'admin.nav.campaigns': 'Campaigns',
+                'admin.reports.title': 'Reports Management',
+                'admin.reports.filter.all': 'All',
+                'admin.reports.filter.new': 'New',
+                'admin.reports.filter.processing': 'Processing',
+                'admin.reports.filter.resolved': 'Resolved',
+                'admin.table.id': '#',
+                'admin.table.type': 'Type',
+                'admin.table.desc': 'Description',
+                'admin.table.location': 'Location',
+                'admin.table.reporter': 'Reporter',
+                'admin.table.status': 'Status',
+                'admin.table.actions': 'Actions',
+                'admin.table.title': 'Title',
+                'admin.table.category': 'Category',
+                'admin.table.votes': 'Votes',
+                'admin.table.support': 'Support',
+                'admin.table.submitter': 'Submitted By',
+                'admin.table.name': 'Name',
+                'admin.table.email': 'Email',
+                'admin.table.points': 'Points',
+                'admin.table.reports': 'Reports',
+                'admin.table.joinDate': 'Join Date',
+                'proposal.approved': 'Approved',
+                'proposal.pending': 'Pending',
+                'proposal.approve': '✅ Approve',
+                'proposal.delete': '🗑️',
+                'status.new': 'New',
+                'status.processing': 'Processing',
+                'status.resolved': 'Resolved',
+                'status.rejected': 'Rejected',
+                'modal.addProposal': 'Add Proposal',
+                'modal.proposalTitle': 'Proposal Title',
+                'modal.proposalDesc': 'Description',
+                'modal.proposalCategory': 'Category',
+                'modal.proposalSubmit': 'Submit',
+                'modal.newProject': 'New Project',
+                'modal.projectTitle': 'Project Title',
+                'modal.projectCategory': 'Category',
+                'modal.projectBudget': 'Budget (DA)',
+                'modal.projectSubmit': 'Create Project',
+                'modal.newCampaign': 'New Environmental Campaign',
+                'modal.campaignTitle': 'Campaign Title',
+                'modal.campaignDate': 'Date',
+                'modal.campaignSubmit': 'Create Campaign',
+                'modal.adminProposalTitle': 'Municipality Project Proposal',
+                'modal.adminProposalTitlePlaceholder': 'Enter project title',
+                'modal.adminProposalDesc': 'Project Description',
+                'modal.adminProposalDescPlaceholder': 'Project description',
+                'notifications.title': 'Notifications',
+                'modal.adminProposalSubmit': 'Add Proposal',
+                'category.environment': 'Environment',
+                'category.infrastructure': 'Infrastructure',
+                'category.services': 'Services',
+                'category.other': 'Other',
+                'toast.welcome': 'Welcome',
+                'toast.loginError': 'Invalid username or password',
+                'toast.registerSuccess': 'Account created successfully!',
+                'toast.registerError': 'Username or email already in use',
+                'toast.adminSuccess': 'Municipality login successful',
+                'toast.adminError': 'Invalid credentials',
+                'toast.reportSuccess': 'Report submitted! +10 points',
+                'toast.voteSuccess': 'Vote recorded! +5 points',
+                'toast.voteError': 'You have already voted for this proposal',
+                'toast.acceptSuccess': 'Report accepted, processing',
+                'toast.rejectSuccess': 'Report rejected',
+                'toast.resolveSuccess': 'Report resolved',
+                'toast.statusUpdate': 'Status updated',
+                'toast.proposalSuccess': 'Proposal submitted! +15 points',
+                'toast.projectSuccess': 'Project created successfully',
+                'toast.campaignSuccess': 'Campaign created successfully',
+                'toast.deleteConfirm': 'Are you sure you want to delete this proposal?',
+                'toast.deleteSuccess': 'Proposal deleted',
+                'badge.active': 'Active',
+                'badge.inactive': 'Inactive',
+                'nodata.reports': 'No reports',
+                'lang.ar': 'العربية',
+                'lang.fr': 'Français',
+                'lang.en': 'English',
+                'chart.satisfied': 'Satisfied',
+                'chart.neutral': 'Neutral',
+                'chart.unsatisfied': 'Unsatisfied',
+                'toast.points.report': '+10 points',
+                'toast.points.vote': '+5 points',
+                'toast.points.proposal': '+15 points',
+                'map.popup.likiti': 'Likiti Neighborhood<br>Likiti, Djidja',
+                'map.popup.tree': '🌳 Tree Planting',
+                'map.popup.roads': '🛣️ Roads',
+                'map.popup.lighting': '💡 Lighting',
+                'month.jan': 'January', 'month.feb': 'February', 'month.mar': 'March',
+                'month.apr': 'April', 'month.may': 'May', 'month.jun': 'June',
+                'month.jul': 'July', 'month.aug': 'August', 'month.sep': 'September',
+                'month.oct': 'October', 'month.nov': 'November', 'month.dec': 'December',
+            }
+        };
+
+        function t(key) {
+            return translations[currentLang] && translations[currentLang][key] !== undefined
+                ? translations[currentLang][key]
+                : (translations['ar'][key] || key);
+        }
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem(LANG_KEY, lang);
+            document.documentElement.lang = lang === 'ar' ? 'ar' : (lang === 'fr' ? 'fr' : 'en');
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            applyTranslations();
+            updateAllContent();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    const attr = el.dataset.i18nAttr || 'placeholder';
+                    el.setAttribute(attr, t(key));
+                } else if (el.dataset.i18nHtml) {
+                    el.innerHTML = t(key);
+                } else {
+                    el.textContent = t(key);
+                }
+            });
+        }
+
+        function updateAllContent() {
+            if (document.getElementById('citizenPlatform').style.display === 'block') {
+                initCitizenPlatform();
+            }
+            if (document.getElementById('adminPlatform').style.display === 'block') {
+                initAdminPlatform();
+            }
+            applyTranslations();
+        }
 
         //初始化数据库
         function initDB() {
@@ -1409,9 +2132,9 @@
                 currentUser = user;
                 localStorage.setItem('currentUser', JSON.stringify(user));
                 showCitizenPlatform();
-                showToast('مرحباً ' + user.name, 'success');
+                showToast(t('toast.welcome') + ' ' + user.name, 'success');
             } else {
-                showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+                showToast(t('toast.loginError'), 'error');
             }
         });
 
@@ -1427,7 +2150,7 @@
             const db = getDB();
 
             if (db.users.find(u => u.username === username || u.email === email)) {
-                showToast('اسم المستخدم أو البريد مستخدم من قبل', 'error');
+                showToast(t('toast.registerError'), 'error');
                 return;
             }
 
@@ -1447,7 +2170,7 @@
             currentUser = newUser;
             localStorage.setItem('currentUser', JSON.stringify(newUser));
             showCitizenPlatform();
-            showToast('تم إنشاء حسابك بنجاح!', 'success');
+            showToast(t('toast.registerSuccess'), 'success');
         });
 
         // تسجيل دخول البلدية
@@ -1459,9 +2182,9 @@
             if (username === 'admin' && password === 'likiti2026') {
                 localStorage.setItem('adminLoggedIn', 'true');
                 showAdminPlatform();
-                showToast('تم تسجيل دخول البلدية بنجاح', 'success');
+                showToast(t('toast.adminSuccess'), 'success');
             } else {
-                showToast('بيانات تسجيل دخول غير صحيحة', 'error');
+                showToast(t('toast.adminError'), 'error');
             }
         });
 
@@ -1502,7 +2225,7 @@
             document.getElementById('citizenPoints').textContent = user.points;
             document.getElementById('profileAvatar').textContent = user.name.charAt(0);
             document.getElementById('profileName').textContent = user.name;
-            document.getElementById('profileDate').textContent = 'عضو منذ: ' + user.joinDate;
+            document.getElementById('profileDate').textContent = t('profile.memberSince') + ': ' + user.joinDate;
             document.getElementById('profileReports').textContent = user.reports;
             document.getElementById('profileProposals').textContent = user.proposals;
             document.getElementById('profilePoints').textContent = user.points;
@@ -1516,7 +2239,7 @@
 
             // الأوسمة
             const badgesHTML = user.badges.map(b => `<span class="badge-item" style="background: #E8F5E9; color: var(--primary);">${b}</span>`).join('');
-            document.getElementById('profileBadges').innerHTML = badgesHTML || '<p style="color: var(--text-light);">لا توجد أوسمة بعد</p>';
+            document.getElementById('profileBadges').innerHTML = badgesHTML || '<p style="color: var(--text-light);">' + t('profile.noBadges') + '</p>';
 
             renderCitizenReports();
             renderCitizenProjects();
@@ -1588,7 +2311,7 @@
                     color: '#2E7D32',
                     fillColor: '#4CAF50',
                     fillOpacity: 0.3
-                }).addTo(citizenMap).bindPopup('<b>حي ليكيتي</b><br>Likiti, Djidja');
+                }).addTo(citizenMap).bindPopup('<b>' + t('map.popup.likiti') + '</b>');
                 
                 setTimeout(function() {
                     if (citizenMap) citizenMap.invalidateSize();
@@ -1612,7 +2335,7 @@
             const container = document.getElementById('citizenReportsList');
 
             if (userReports.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 2rem;">لا توجد بلاغات</p>';
+                container.innerHTML = '<p style="text-align: center; color: var(--text-light); padding: 2rem;">' + t('nodata.reports') + '</p>';
                 return;
             }
 
@@ -1646,7 +2369,7 @@
                             <div class="progress-fill" style="width: ${p.progress}%"></div>
                         </div>
                         <div class="progress-label">
-                            <span>${p.progress}% مكتمل</span>
+                            <span>${p.progress}% ${t('projects.complete')}</span>
                             <span>${p.start} - ${p.end}</span>
                         </div>
                         <div class="project-stats">
@@ -1671,10 +2394,10 @@
                                 <p style="font-size: 0.85rem; color: var(--text-light);">${p.desc}</p>
                             </div>
                             <button class="vote-btn ${hasVoted ? 'voted' : 'vote'}" onclick="voteProposal(${p.id})">
-                                ${hasVoted ? '✓ مصوت' : 'تصويت'}
+                                ${hasVoted ? t('proposals.voted') : t('proposals.vote')}
                             </button>
                         </div>
-                        <div class="vote-count">${p.votes} صوت</div>
+                        <div class="vote-count">${p.votes} ${t('proposals.voteCount')}</div>
                     </div>
                 `;
             }).join('');
@@ -1690,7 +2413,7 @@
                     <div class="campaign-body">
                         <div class="campaign-title">${c.title}</div>
                         <div class="campaign-date">${c.date}</div>
-                        <button class="btn btn-primary" style="width: 100%;">المشاركة</button>
+                        <button class="btn btn-primary" style="width: 100%;">${t('campaigns.participate')}</button>
                     </div>
                 </div>
             `).join('');
@@ -1700,7 +2423,7 @@
             new Chart(document.getElementById('citizenProblemsChart'), {
                 type: 'doughnut',
                 data: {
-                    labels: ['النفايات', 'الإنارة', 'الطرقات', 'التشجير'],
+                    labels: [t('report.type.waste'), t('report.type.lighting'), t('report.type.roads'), t('report.type.green')],
                     datasets: [{ data: [30, 20, 25, 25], backgroundColor: ['#4CAF50', '#FFC107', '#2196F3', '#8BC34A'] }]
                 },
                 options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
@@ -1709,8 +2432,8 @@
             new Chart(document.getElementById('citizenProgressChart'), {
                 type: 'bar',
                 data: {
-                    labels: ['تشجير', 'طرقات', 'إنارة'],
-                    datasets: [{ label: 'نسبة الإنجاز %', data: [75, 45, 90], backgroundColor: '#4CAF50' }]
+                    labels: [t('tip.tree'), t('tip.clean'), t('report.type.lighting')],
+                    datasets: [{ label: t('projects.complete') + ' %', data: [75, 45, 90], backgroundColor: '#4CAF50' }]
                 },
                 options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
             });
@@ -1765,7 +2488,7 @@
                     fillColor: '#4CAF50',
                     fillOpacity: 0.3,
                     weight: 3
-                }).addTo(citizenMap).bindPopup('<div style="text-align:center"><b>حي ليكيتي</b><br>Likiti - Djidja</div>');
+                })                .addTo(citizenMap).bindPopup('<div style="text-align:center"><b>' + t('map.popup.likiti') + '</b></div>');
                 
                 // Fix map sizing after DOM update
                 setTimeout(function() {
@@ -1885,7 +2608,7 @@
             currentUser = db.users[userIdx];
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
 
-            showToast('تم إرسال البلاغ بنجاح! +10 نقاط', 'success');
+            showToast(t('toast.reportSuccess'), 'success');
             document.getElementById('citizenReportForm').reset();
             initCitizenPlatform();
         });
@@ -1898,7 +2621,7 @@
             if (!proposal.votedBy) proposal.votedBy = [];
 
             if (proposal.votedBy.includes(currentUser.id)) {
-                showToast('لقد صوتت لهذا الاقتراح من قبل', 'error');
+                showToast(t('toast.voteError'), 'error');
                 return;
             }
 
@@ -1912,7 +2635,7 @@
             currentUser = db.users[userIdx];
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
 
-            showToast('تم تسجيل تصويتك! +5 نقاط', 'success');
+            showToast(t('toast.voteSuccess'), 'success');
             renderCitizenProposals();
             document.getElementById('citizenPoints').textContent = currentUser.points;
         }
@@ -1958,7 +2681,7 @@
             const latest = db.reports.slice(-5).reverse();
 
             if (latest.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: var(--text-light);">لا توجد بلاغات</p>';
+                container.innerHTML = '<p style="text-align: center; color: var(--text-light);">' + t('nodata.reports') + '</p>';
                 return;
             }
 
@@ -1987,17 +2710,17 @@
                 
                 if (r.status === 'new') {
                     actions = `
-                        <button class="action-btn" style="background:#E8F5E9;color:var(--primary)" onclick="acceptReport(${r.id})">✅ قبول</button>
-                        <button class="action-btn" style="background:#FFEBEE;color:var(--danger)" onclick="rejectReport(${r.id})">❌ رفض</button>
+                        <button class="action-btn" style="background:#E8F5E9;color:var(--primary)" onclick="acceptReport(${r.id})">✅ ${t('status.processing')}</button>
+                        <button class="action-btn" style="background:#FFEBEE;color:var(--danger)" onclick="rejectReport(${r.id})">❌ ${t('status.rejected')}</button>
                     `;
                 } else if (r.status === 'processing') {
                     actions = `
-                        <button class="action-btn" style="background:#E8F5E9;color:var(--primary)" onclick="resolveReport(${r.id})">✅ مكتمل</button>
+                        <button class="action-btn" style="background:#E8F5E9;color:var(--primary)" onclick="resolveReport(${r.id})">✅ ${t('status.resolved')}</button>
                     `;
                 } else if (r.status === 'rejected') {
-                    actions = `<span style="color:var(--danger);font-size:0.85rem;">مرفوض</span>`;
+                    actions = `<span style="color:var(--danger);font-size:0.85rem;">${t('status.rejected')}</span>`;
                 } else {
-                    actions = `<span style="color:var(--success);font-size:0.85rem;">✅ مكتمل</span>`;
+                    actions = `<span style="color:var(--success);font-size:0.85rem;">✅ ${t('status.resolved')}</span>`;
                 }
                 
                 return `
@@ -2009,10 +2732,10 @@
                         <td>${r.userName || 'غير معروف'}</td>
                         <td>
                             <select onchange="updateReportStatus(${r.id}, this.value)" style="padding:0.3rem;border-radius:4px;border:1px solid var(--border);">
-                                <option value="new" ${r.status === 'new' ? 'selected' : ''}>جديد</option>
-                                <option value="processing" ${r.status === 'processing' ? 'selected' : ''}>قيد المعالجة</option>
-                                <option value="resolved" ${r.status === 'resolved' ? 'selected' : ''}>تم الحل</option>
-                                <option value="rejected" ${r.status === 'rejected' ? 'selected' : ''}>مرفوض</option>
+                                <option value="new" ${r.status === 'new' ? 'selected' : ''}>${t('status.new')}</option>
+                                <option value="processing" ${r.status === 'processing' ? 'selected' : ''}>${t('status.processing')}</option>
+                                <option value="resolved" ${r.status === 'resolved' ? 'selected' : ''}>${t('status.resolved')}</option>
+                                <option value="rejected" ${r.status === 'rejected' ? 'selected' : ''}>${t('status.rejected')}</option>
                             </select>
                         </td>
                         <td>${actions}</td>
@@ -2027,7 +2750,7 @@
             if (report) {
                 report.status = 'processing';
                 saveDB(db);
-                showToast('تم قبول البلاغ وجاري معالجته', 'success');
+                showToast(t('toast.acceptSuccess'), 'success');
                 initAdminPlatform();
             }
         }
@@ -2038,7 +2761,7 @@
             if (report) {
                 report.status = 'rejected';
                 saveDB(db);
-                showToast('تم رفض البلاغ', 'success');
+                showToast(t('toast.rejectSuccess'), 'success');
                 initAdminPlatform();
             }
         }
@@ -2049,7 +2772,7 @@
             if (report) {
                 report.status = 'resolved';
                 saveDB(db);
-                showToast('تم إتمام معالجة البلاغ', 'success');
+                showToast(t('toast.resolveSuccess'), 'success');
                 initAdminPlatform();
             }
         }
@@ -2060,7 +2783,7 @@
             if (report) {
                 report.status = newStatus;
                 saveDB(db);
-                showToast('تم تحديث حالة البلاغ', 'success');
+                showToast(t('toast.statusUpdate'), 'success');
                 initAdminPlatform();
             }
         }
@@ -2080,7 +2803,7 @@
                             <div class="progress-fill" style="width: ${p.progress}%"></div>
                         </div>
                         <div class="progress-label">
-                            <span>${p.progress}% مكتمل</span>
+                            <span>${p.progress}% ${t('projects.complete')}</span>
                             <span>${p.start} - ${p.end}</span>
                         </div>
                         <div class="project-stats">
@@ -2098,8 +2821,8 @@
 
             container.innerHTML = db.proposals.map(p => {
                 const votePercent = Math.round((p.votes / totalUsers) * 100);
-                const submittedBy = p.userId ? (db.users.find(u => u.id === p.userId)?.name || 'مواطن') : 'البلدية';
-                const status = p.approved ? '<span class="user-badge" style="background:#E8F5E9;color:var(--primary)">معتمد</span>' : '<span class="user-badge" style="background:#FFF3E0;color:#E65100">معلق</span>';
+                const submittedBy = p.userId ? (db.users.find(u => u.id === p.userId)?.name || t('login.tab.citizen')) : t('login.tab.admin');
+                const status = p.approved ? '<span class="user-badge" style="background:#E8F5E9;color:var(--primary)">' + t('proposal.approved') + '</span>' : '<span class="user-badge" style="background:#FFF3E0;color:#E65100">' + t('proposal.pending') + '</span>';
                 
                 return `
                     <tr>
@@ -2118,8 +2841,8 @@
                         <td>${submittedBy}</td>
                         <td>${status}</td>
                         <td>
-                            ${!p.approved ? `<button class="action-btn" style="background:#E8F5E9;color:var(--primary)" onclick="approveProposal(${p.id})">✅ اعتماد</button>` : ''}
-                            <button class="action-btn" style="background:#FFEBEE;color:var(--danger)" onclick="deleteProposal(${p.id})">🗑️</button>
+                            ${!p.approved ? `<button class="action-btn" style="background:#E8F5E9;color:var(--primary)" onclick="approveProposal(${p.id})">${t('proposal.approve')}</button>` : ''}
+                            <button class="action-btn" style="background:#FFEBEE;color:var(--danger)" onclick="deleteProposal(${p.id})">${t('proposal.delete')}</button>
                         </td>
                     </tr>
                 `;
@@ -2127,8 +2850,8 @@
         }
 
         function getCategoryText(cat) {
-            const cats = { environment: 'بيئي', infrastructure: 'بنية تحتية', services: 'خدمات', other: 'أخرى' };
-            return cats[cat] || cat;
+            const key = 'category.' + cat;
+            return t(key) || cat;
         }
 
         function approveProposal(id) {
@@ -2137,17 +2860,17 @@
             if (proposal) {
                 proposal.approved = true;
                 saveDB(db);
-                showToast('تم اعتماد الاقتراح', 'success');
+                showToast(t('toast.proposalSuccess'), 'success');
                 renderAdminProposals();
             }
         }
 
         function deleteProposal(id) {
-            if (confirm('هل أنت متأكد من حذف هذا الاقتراح؟')) {
+            if (confirm(t('toast.deleteConfirm'))) {
                 const db = getDB();
                 db.proposals = db.proposals.filter(p => p.id !== id);
                 saveDB(db);
-                showToast('تم حذف الاقتراح', 'success');
+                showToast(t('toast.deleteSuccess'), 'success');
                 renderAdminProposals();
             }
         }
@@ -2163,7 +2886,7 @@
                     <td>⭐ ${u.points}</td>
                     <td>${u.reports}</td>
                     <td>${u.joinDate}</td>
-                    <td><span class="user-badge badge-active">نشط</span></td>
+                    <td><span class="user-badge badge-active">${t('badge.active')}</span></td>
                 </tr>
             `).join('');
         }
@@ -2178,7 +2901,7 @@
                     <div class="campaign-body">
                         <div class="campaign-title">${c.title}</div>
                         <div class="campaign-date">${c.date}</div>
-                        <p style="font-size: 0.85rem; color: var(--text-light);">👥 ${c.participants} مشارك</p>
+                        <p style="font-size: 0.85rem; color: var(--text-light);">👥 ${c.participants} ${t('campaigns.participants')}</p>
                     </div>
                 </div>
             `).join('');
@@ -2188,8 +2911,8 @@
             new Chart(document.getElementById('adminProblemsChart'), {
                 type: 'bar',
                 data: {
-                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو'],
-                    datasets: [{ label: 'البلاغات', data: [45, 52, 38, 67, 89], backgroundColor: '#1565C0' }]
+                    labels: [t('month.jan'), t('month.feb'), t('month.mar'), t('month.apr'), t('month.may')],
+                    datasets: [{ label: t('admin.table.reports'), data: [45, 52, 38, 67, 89], backgroundColor: '#1565C0' }]
                 },
                 options: { responsive: true, scales: { y: { beginAtZero: true } } }
             });
@@ -2197,7 +2920,7 @@
             new Chart(document.getElementById('adminSatisfactionChart'), {
                 type: 'doughnut',
                 data: {
-                    labels: ['راض', 'محايد', 'غير راض'],
+                    labels: [t('chart.satisfied'), t('chart.neutral'), t('chart.unsatisfied')],
                     datasets: [{ data: [65, 25, 10], backgroundColor: ['#4CAF50', '#FFC107', '#E53935'] }]
                 },
                 options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
@@ -2218,7 +2941,7 @@
                 [36.79853659074366, 5.748850756312665],
                 [36.80228672371395, 5.749576878898523],
                 [36.80360271943589, 5.743962220203449]
-            ], { color: '#1565C0', fillColor: '#1976D2', fillOpacity: 0.2 }).addTo(adminMap).bindPopup('حي ليكيتي - Djidja');
+            ], { color: '#1565C0', fillColor: '#1976D2', fillOpacity: 0.2 }).addTo(adminMap).bindPopup(t('map.popup.likiti'));
         }
 
         // نماذج البلدية
@@ -2255,7 +2978,7 @@
             db.projects.push(newProject);
             saveDB(db);
 
-            showToast('تم إنشاء المشروع بنجاح', 'success');
+            showToast(t('toast.projectSuccess'), 'success');
             closeModal('projectModal');
             this.reset();
             initAdminPlatform();
@@ -2276,7 +2999,7 @@
             db.campaigns.push(newCampaign);
             saveDB(db);
 
-            showToast('تم إنشاء الحملة بنجاح', 'success');
+            showToast(t('toast.campaignSuccess'), 'success');
             closeModal('campaignModal');
             this.reset();
             initAdminPlatform();
@@ -2310,7 +3033,7 @@
             currentUser = db.users[userIdx];
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
 
-            showToast('تم إرسال الاقتراح! +15 نقاط', 'success');
+            showToast(t('toast.proposalSuccess'), 'success');
             closeModal('proposalModal');
             this.reset();
             initCitizenPlatform();
@@ -2318,16 +3041,13 @@
 
         // دوال مساعدة
         function getStatusText(status) {
-            const statuses = { new: 'جديد', processing: 'قيد المعالجة', resolved: 'تم الحل' };
-            return statuses[status] || status;
+            const key = 'status.' + status;
+            return t(key) || status;
         }
 
         function getTypeText(type) {
-            const types = {
-                waste: 'النفايات', lighting: 'الإنارة', roads: 'الطرقات',
-                water: 'تسرب المياه', green: 'التشجير', pollution: 'التلوث', sidewalk: 'الأرصفة'
-            };
-            return types[type] || type;
+            const key = 'report.type.' + type;
+            return t(key) || type;
         }
 
         function showToast(message, type) {
@@ -2342,6 +3062,17 @@
         // التحقق من جلسة موجودة
         window.onload = function() {
             initDB();
+
+            // Initialize language
+            const savedLang = localStorage.getItem(LANG_KEY) || 'ar';
+            currentLang = savedLang;
+            document.documentElement.lang = savedLang === 'ar' ? 'ar' : (savedLang === 'fr' ? 'fr' : 'en');
+            document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+            // Highlight active language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === savedLang);
+            });
+            applyTranslations();
 
             const savedUser = localStorage.getItem('currentUser');
             if (savedUser) {
